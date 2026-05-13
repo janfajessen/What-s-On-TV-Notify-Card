@@ -85,10 +85,7 @@ class WhatsonTVNotifyCardEditor extends HTMLElement {
       if(this._hass)this._checkWatches();
     },600000); // cada 10 minutos
   }
-  disconnectedCallback(){
-    if(this._interval)clearInterval(this._interval);
-    this._interval=null;
-  }
+  disconnectedCallback(){}
   setConfig(c){this._config=c;if(this._hass&&!this._dirty)this._draw();}
   set hass(h){this._hass=h;if(!this._dirty)this._draw();}
 
@@ -130,7 +127,7 @@ class WhatsonTVNotifyCardEditor extends HTMLElement {
       <span class="lbl">${t.editor_title}</span>
       <input id="ttl" type="text" value="${esc(title)}" class="inp">
       <span class="lbl">Default notification service</span>
-      <input id="defsvc" type="text" value="${esc(defsvc)}" class="inp" placeholder="e.g. notify.telegram_jan">
+      <input id="defsvc" type="text" value="${esc(defsvc)}" class="inp" placeholder="e.g. notify.telegram_name">
     </div>`;
 
     const fire=()=>this.dispatchEvent(new CustomEvent("config-changed",{detail:{config:{...this._config}},bubbles:true,composed:true}));
@@ -203,8 +200,6 @@ class WhatsonTVNotifyCard extends HTMLElement {
     this._hass=h;
     if(first){this._loadServices();this._render();}
     else{this._loadServices();}
-    if(this._checkTimer)clearTimeout(this._checkTimer);
-    this._checkTimer=setTimeout(()=>this._checkWatches(),2000);
   }
 
   _loadServices(){
